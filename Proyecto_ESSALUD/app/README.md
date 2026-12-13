@@ -55,6 +55,17 @@ npm test
 Cubren los casos TC-001 a TC-017 de `../resultados_qa/fase2_criterios_casos.md` sobre la API,
 con una base en memoria y un reloj fijo.
 
+## Integración continua
+
+En cada `push` a `main` y en cada pull request, GitHub Actions (`.github/workflows/pruebas.yml`) ejecuta:
+
+| Trabajo | Qué revisa |
+|---|---|
+| `pruebas` | `npm test` |
+| `secretos` | Claves o tokens en el historial (gitleaks) |
+| `dependencias` | Vulnerabilidades altas o críticas (`npm audit`) |
+| `imagenes` | Construye la imagen de Docker, comprueba que arranca y la analiza |
+
 ## Probar desde un celular
 
 Por defecto el servidor solo responde en este equipo. Para abrirlo a la red local, agrega
