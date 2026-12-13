@@ -3,95 +3,161 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1257c9">
   <title>ESSALUD · Citas y Turnos</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="barra">
-    <strong>ESSALUD · Citas y Turnos</strong>
-    <div id="sesion" class="sesion" hidden>
-      <span id="quien"></span>
-      <button type="button" id="salir" class="secundario">Cerrar sesión</button>
+  <header class="barra" id="barra" hidden>
+    <div class="marca">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9"/>
+        <path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z"/>
+      </svg>
+      <span class="marca-texto"><strong>ESSALUD</strong><small>Citas y Turnos</small></span>
+    </div>
+    <div class="sesion">
+      <span class="avatar" id="avatar" aria-hidden="true"></span>
+      <span class="quien"><strong id="quien"></strong><small id="quien-rol"></small></span>
+      <button type="button" id="salir" class="boton fantasma">Cerrar sesión</button>
     </div>
   </header>
 
   <p id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></p>
 
   <main>
-    <section id="vista-login" class="tarjeta angosta" hidden>
-      <h1>Iniciar sesión</h1>
-      <form id="form-login">
-        <label>Usuario
-          <input name="usuario" autocomplete="username" required>
-        </label>
-        <label>Contraseña
-          <input name="clave" type="password" autocomplete="current-password" required>
-        </label>
-        <button type="submit">Ingresar</button>
-      </form>
+    <section id="vista-login" class="login" hidden>
+      <div class="login-portada">
+        <div class="marca">
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9"/>
+            <path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z"/>
+          </svg>
+          <span class="marca-texto"><strong>ESSALUD</strong><small>Citas y Turnos</small></span>
+        </div>
+        <p class="lema">Tu cita médica, sin hacer cola.</p>
+        <ul class="ventajas">
+          <li>Elige médico y horario en segundos</li>
+          <li>Cada horario es de una sola persona</li>
+          <li>Atención en orden, por número de turno</li>
+        </ul>
+      </div>
+      <div class="login-panel">
+        <h1>Iniciar sesión</h1>
+        <p class="suave">Ingresa con tu usuario para continuar.</p>
+        <form id="form-login">
+          <label>Usuario
+            <input name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+          </label>
+          <label for="clave">Contraseña</label>
+          <div class="campo-clave">
+            <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+            <button type="button" id="ver-clave" class="boton fantasma" aria-pressed="false" aria-controls="clave">Mostrar</button>
+          </div>
+          <button type="submit" class="boton principal">Ingresar</button>
+        </form>
+      </div>
     </section>
 
     <div id="vista-paciente" hidden>
-      <section class="tarjeta">
-        <h2>Reservar cita</h2>
-        <label>Médico
-          <select id="medico-reserva"></select>
-        </label>
-        <ul id="libres" class="lista"></ul>
-      </section>
-      <section class="tarjeta">
-        <h2>Mis citas</h2>
-        <ul id="mis-citas" class="lista"></ul>
-      </section>
+      <div class="titulo-pagina">
+        <h1 id="saludo"></h1>
+        <p class="suave">Reserva tu cita y revisa tu turno.</p>
+      </div>
+      <div class="dos-columnas">
+        <section class="tarjeta" aria-labelledby="t-reservar">
+          <h2 id="t-reservar">Reservar cita</h2>
+          <fieldset class="paso">
+            <legend><span class="numero">1</span> Elige un médico</legend>
+            <div id="medicos-reserva" class="opciones" data-dinamico></div>
+          </fieldset>
+          <fieldset class="paso">
+            <legend><span class="numero">2</span> Elige un horario</legend>
+            <div id="libres" data-dinamico></div>
+          </fieldset>
+          <div id="confirmar" class="confirmar" hidden>
+            <p><small class="suave">Vas a reservar</small><strong id="resumen"></strong></p>
+            <button type="button" id="reservar" class="boton principal">Confirmar reserva</button>
+          </div>
+        </section>
+        <section class="tarjeta" aria-labelledby="t-mias">
+          <h2 id="t-mias">Mis citas</h2>
+          <ul id="mis-citas" class="lista" data-dinamico></ul>
+        </section>
+      </div>
     </div>
 
     <div id="vista-recepcion" hidden>
-      <div class="columnas">
-        <section class="tarjeta">
-          <h2>Registrar médico</h2>
-          <form id="form-medico">
-            <label>Nombre
-              <input name="nombre" maxlength="100" required>
-            </label>
-            <label>Especialidad
-              <input name="especialidad" maxlength="100" required>
-            </label>
-            <button type="submit">Registrar médico</button>
-          </form>
-        </section>
-        <section class="tarjeta">
-          <h2>Registrar horario</h2>
-          <form id="form-horario">
-            <label>Médico
-              <select name="medicoId" id="medico-horario" required></select>
-            </label>
-            <label>Fecha
-              <input name="fecha" type="date" required>
-            </label>
-            <label>Hora
-              <input name="hora" type="time" required>
-            </label>
-            <button type="submit">Registrar horario</button>
-          </form>
-        </section>
+      <div class="titulo-pagina con-acciones">
+        <div>
+          <h1>Recepción</h1>
+          <p class="suave" id="fecha-hoy"></p>
+        </div>
+        <div class="pestanas" role="group" aria-label="Sección">
+          <button type="button" data-panel="panel-atencion" aria-pressed="true">Atención de hoy</button>
+          <button type="button" data-panel="panel-registro" aria-pressed="false">Médicos y horarios</button>
+        </div>
       </div>
 
-      <section class="tarjeta">
-        <div class="encabezado">
-          <h2>Citas de hoy</h2>
-          <button type="button" id="actualizar" class="secundario">Actualizar</button>
+      <div id="panel-atencion" class="panel">
+        <div class="filtros">
+          <label>Médico
+            <select id="filtro-medico"></select>
+          </label>
+          <button type="button" id="actualizar" class="boton secundario">Actualizar</button>
         </div>
-        <label>Médico
-          <select id="filtro-medico"></select>
-        </label>
-        <h3>Cola de espera</h3>
-        <ul id="cola" class="lista"></ul>
-        <h3>Por llegar</h3>
-        <ul id="reservadas" class="lista"></ul>
-        <h3>Atendidas</h3>
-        <ul id="atendidas" class="lista"></ul>
-      </section>
+        <div class="tablero">
+          <section class="columna reservada" aria-labelledby="t-reservadas">
+            <h2 id="t-reservadas">Por llegar <span class="contador" id="n-reservadas"></span></h2>
+            <ul id="reservadas" class="lista" data-dinamico></ul>
+          </section>
+          <section class="columna en-espera" aria-labelledby="t-cola">
+            <h2 id="t-cola">Cola de espera <span class="contador" id="n-cola"></span></h2>
+            <ul id="cola" class="lista" data-dinamico></ul>
+          </section>
+          <section class="columna atendida" aria-labelledby="t-atendidas">
+            <h2 id="t-atendidas">Atendidas <span class="contador" id="n-atendidas"></span></h2>
+            <ul id="atendidas" class="lista" data-dinamico></ul>
+          </section>
+        </div>
+      </div>
+
+      <div id="panel-registro" class="panel" hidden>
+        <div class="tres-columnas">
+          <section class="tarjeta" aria-labelledby="t-medico">
+            <h2 id="t-medico">Registrar médico</h2>
+            <form id="form-medico">
+              <label>Nombre
+                <input name="nombre" maxlength="100" required>
+              </label>
+              <label>Especialidad
+                <input name="especialidad" maxlength="100" required>
+              </label>
+              <button type="submit" class="boton principal">Registrar médico</button>
+            </form>
+          </section>
+          <section class="tarjeta" aria-labelledby="t-horario">
+            <h2 id="t-horario">Registrar horario</h2>
+            <form id="form-horario">
+              <label>Médico
+                <select name="medicoId" id="medico-horario" required></select>
+              </label>
+              <label>Fecha
+                <input name="fecha" type="date" required>
+              </label>
+              <label>Hora
+                <input name="hora" type="time" required>
+              </label>
+              <button type="submit" class="boton principal">Registrar horario</button>
+            </form>
+          </section>
+          <section class="tarjeta" aria-labelledby="t-lista-medicos">
+            <h2 id="t-lista-medicos">Médicos registrados</h2>
+            <ul id="lista-medicos" class="lista" data-dinamico></ul>
+          </section>
+        </div>
+      </div>
     </div>
   </main>
 </body>
