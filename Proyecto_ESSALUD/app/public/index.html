@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESSALUD · Citas y Turnos</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="barra">
+    <strong>ESSALUD · Citas y Turnos</strong>
+    <div id="sesion" class="sesion" hidden>
+      <span id="quien"></span>
+      <button type="button" id="salir" class="secundario">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <p id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></p>
+
+  <main>
+    <section id="vista-login" class="tarjeta angosta" hidden>
+      <h1>Iniciar sesión</h1>
+      <form id="form-login">
+        <label>Usuario
+          <input name="usuario" autocomplete="username" required>
+        </label>
+        <label>Contraseña
+          <input name="clave" type="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Ingresar</button>
+      </form>
+    </section>
+
+    <div id="vista-paciente" hidden>
+      <section class="tarjeta">
+        <h2>Reservar cita</h2>
+        <label>Médico
+          <select id="medico-reserva"></select>
+        </label>
+        <ul id="libres" class="lista"></ul>
+      </section>
+      <section class="tarjeta">
+        <h2>Mis citas</h2>
+        <ul id="mis-citas" class="lista"></ul>
+      </section>
+    </div>
+
+    <div id="vista-recepcion" hidden>
+      <div class="columnas">
+        <section class="tarjeta">
+          <h2>Registrar médico</h2>
+          <form id="form-medico">
+            <label>Nombre
+              <input name="nombre" maxlength="100" required>
+            </label>
+            <label>Especialidad
+              <input name="especialidad" maxlength="100" required>
+            </label>
+            <button type="submit">Registrar médico</button>
+          </form>
+        </section>
+        <section class="tarjeta">
+          <h2>Registrar horario</h2>
+          <form id="form-horario">
+            <label>Médico
+              <select name="medicoId" id="medico-horario" required></select>
+            </label>
+            <label>Fecha
+              <input name="fecha" type="date" required>
+            </label>
+            <label>Hora
+              <input name="hora" type="time" required>
+            </label>
+            <button type="submit">Registrar horario</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="tarjeta">
+        <div class="encabezado">
+          <h2>Citas de hoy</h2>
+          <button type="button" id="actualizar" class="secundario">Actualizar</button>
+        </div>
+        <label>Médico
+          <select id="filtro-medico"></select>
+        </label>
+        <h3>Cola de espera</h3>
+        <ul id="cola" class="lista"></ul>
+        <h3>Por llegar</h3>
+        <ul id="reservadas" class="lista"></ul>
+        <h3>Atendidas</h3>
+        <ul id="atendidas" class="lista"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

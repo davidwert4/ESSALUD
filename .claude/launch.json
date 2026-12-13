@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "essalud",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "Proyecto_ESSALUD/app", "start"],
+      "port": 3000
+    }
+  ]
+}
